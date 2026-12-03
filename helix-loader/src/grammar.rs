@@ -270,6 +270,7 @@ fn get_grammar_configs() -> Result<Vec<GrammarConfiguration>> {
             .collect(),
         None => config.grammar,
     };
+
     Ok(grammars)
 }
 
@@ -447,10 +448,14 @@ fn fetch_grammar(grammar: GrammarConfiguration) -> Result<FetchStatus> {
     else {
         return Ok(FetchStatus::NonGit);
     };
+
     let repo = VendoredGrammar::new(&grammar.grammar_id);
+
     let (object_format, revision) = extract_object_format_from_revision(&revision);
+
     // WARN: Must init before other operations are done.
     repo.init(&remote, object_format)?;
+
     if repo.revision().is_some_and(|rev| rev == revision) {
         return Ok(FetchStatus::GitUpToDate);
     }
